@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mansik Santulan — Mental Health Score</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Mansik&nbsp;Santulan</h1>
+      </div>
+      <button id="themeToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h2>Know your Mental Health Score</h2>
+        <p>Answer a few honest questions about your daily habits — we'll estimate your score and show what to work on.</p>
+      </section>
+
+      <section class="card form-card">
+        <form id="scoreForm">
+          <div class="grid">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="10" max="60" value="20" required />
+            </div>
+
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="country">Country</label>
+              <input type="text" id="country" value="India" required />
+            </div>
+
+            <div class="field">
+              <label for="platform">Most used platform</label>
+              <select id="platform" required>
+                <option>Instagram</option>
+                <option>YouTube</option>
+                <option>WhatsApp</option>
+                <option>Facebook</option>
+                <option>Snapchat</option>
+                <option>TikTok</option>
+                <option>Twitter/X</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="academicLevel">Academic level</label>
+              <select id="academicLevel" required>
+                <option>High School</option>
+                <option>Undergraduate</option>
+                <option>Graduate</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="purpose">Main purpose of use</label>
+              <select id="purpose" required>
+                <option>Education</option>
+                <option>Entertainment</option>
+                <option>Socializing</option>
+                <option>Work</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sliders">
+            <div class="field slider-field">
+              <label>Avg daily social media use <span class="val" id="usageVal">4.5</span> hrs</label>
+              <input type="range" id="usage" min="0" max="12" step="0.5" value="4.5" />
+            </div>
+
+            <div class="field slider-field">
+              <label>Phone unlocks / day <span class="val" id="unlocksVal">80</span></label>
+              <input type="range" id="unlocks" min="0" max="200" step="5" value="80" />
+            </div>
+
+            <div class="field slider-field">
+              <label>Study hours / day <span class="val" id="studyVal">3</span></label>
+              <input type="range" id="study" min="0" max="12" step="0.5" value="3" />
+            </div>
+
+            <div class="field slider-field">
+              <label>Sleep hours / night <span class="val" id="sleepVal">6</span></label>
+              <input type="range" id="sleep" min="0" max="12" step="0.5" value="6" />
+            </div>
+
+            <div class="field slider-field">
+              <label>Physical activity hours / day <span class="val" id="activityVal">1</span></label>
+              <input type="range" id="activity" min="0" max="6" step="0.5" value="1" />
+            </div>
+
+            <div class="field slider-field">
+              <label for="stress">Stress level</label>
+              <select id="stress" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High" selected>High</option>
+                <option value="Very High">Very High</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn" id="submitBtn">
+            <span class="btn-text">Get my score</span>
+            <span class="spinner" id="spinner" hidden></span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card result-card" id="resultCard" hidden>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 200 120" class="gauge">
+            <path d="M10,110 A90,90 0 0,1 190,110" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M10,110 A90,90 0 0,1 190,110" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
+          </svg>
+          <div class="gauge-value">
+            <span id="scoreNumber">--</span>
+            <small>/ 10</small>
+          </div>
+          <div class="band-pill" id="bandPill">--</div>
+        </div>
+
+        <div class="breakdown" id="breakdown"></div>
+
+        <div class="suggestions" id="suggestions"></div>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-head">
+          <h3>Your score history</h3>
+          <button id="clearHistory" class="ghost-btn">Clear</button>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="historyChart" height="160"></canvas>
+          <div id="historyTooltip" class="chart-tooltip" hidden></div>
+        </div>
+        <p class="empty-hint" id="historyEmpty">No scores saved yet — submit the form to start tracking.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>This tool gives a general wellbeing estimate, not a clinical diagnosis. If you're struggling, please talk to someone you trust or a mental health professional.</p>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
